@@ -1,0 +1,35 @@
+services:
+  partnerintegration:
+    image: ${DOCKER_REGISTRY-}partnerintegration
+    build:
+      context: .
+      dockerfile: src/PartnerIntegration/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      PartnerVerification__BaseAddress: http://127.0.0.1:8080/
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: partner
+      RabbitMq__Password: partner
+      RabbitMq__QueueName: partner.transactions
+    ports:
+      - "8080:8080"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: partner
+      RABBITMQ_DEFAULT_PASS: partner
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

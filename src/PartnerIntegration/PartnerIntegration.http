@@ -1,0 +1,24 @@
+@PartnerIntegration_HostAddress = http://localhost:5126
+
+POST {{PartnerIntegration_HostAddress}}/api/v1/auth/token
+Content-Type: application/json
+
+{
+  "clientId": "partner-application",
+  "clientSecret": "super secret",
+  "partnerId": "P-10031"
+}
+
+###
+
+POST {{PartnerIntegration_HostAddress}}/api/v1/partner/transactions
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "partnerId": "P-10031",
+  "transactionReference": "TXN-99823",
+  "amount": 250.00,
+  "currency": "USD",
+  "timestamp": "2024-05-10T14:30:00Z"
+}

@@ -1,0 +1,12 @@
+global using System.Security.Claims;
+global using System.Text;
+global using Asp.Versioning;
+global using FluentValidation;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.Extensions.Options;
+global using Microsoft.IdentityModel.Tokens;
+global using PartnerIntegration.Application.Interfaces;
+global using PartnerIntegration.Infrastructure.Auth;
+global using PartnerIntegration.Infrastructure.Messaging;
+global using PartnerIntegration.Models;
